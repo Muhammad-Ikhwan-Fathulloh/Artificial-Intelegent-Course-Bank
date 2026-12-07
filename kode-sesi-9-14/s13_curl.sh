@@ -1,17 +1,20 @@
-# Simpan kunci di environment, JANGAN di kode / repo
-export NOCTURN_API_KEY="isi-dengan-kunci-dari-dashboard"
+export NOCTURN_API_KEY="sk-isi-dari-halaman-API-Keys"
+BASE=https://ai.nocturnailed.com/v1
 
-curl https://router.nocturnailed.com/v1/chat/completions \
+# 1) Model apa saja yang boleh dipakai kunci ini
+curl $BASE/models -H "Authorization: Bearer $NOCTURN_API_KEY"
+
+# 2) Chat completion
+curl $BASE/chat/completions \
   -H "Authorization: Bearer $NOCTURN_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "NAMA-MODEL-DASHBOARD",
-    "temperature": 0.2,
-    "messages": [
-      {"role": "system", "content": "Jawab singkat dalam bahasa Indonesia."},
-      {"role": "user",   "content": "Apa itu overfitting?"}]
+    "model": "gpt-5-mini",
+    "messages": [{"role": "user", "content": "Halo!"}]
   }'
 
-# Daftar model yang tersedia untuk kunci ini
-curl https://router.nocturnailed.com/v1/models \
-  -H "Authorization: Bearer $NOCTURN_API_KEY"
+# 3) Embedding untuk pencarian / RAG
+curl $BASE/embeddings \
+  -H "Authorization: Bearer $NOCTURN_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "text-embedding-3-small", "input": ["hello", "world"]}'

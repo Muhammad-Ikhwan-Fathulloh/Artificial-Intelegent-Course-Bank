@@ -1,10 +1,15 @@
 # .env  (masukkan ke .gitignore!)
-NOCTURN_API_KEY=isi-dari-dashboard-router
-MOON_API_KEY=isi-dari-dashboard-moon
+NOCTURN_API_KEY=sk-isi-dari-halaman-API-Keys
 
 # .gitignore
 .env
 
-# kode Python
+# Di kode: baca dari environment, jangan ditulis langsung
+import os
 from dotenv import load_dotenv      # pip install python-dotenv
 load_dotenv()
+key = os.getenv("NOCTURN_API_KEY")
+
+# Di API Keys kamu bisa memasang:
+#  - batas kredit per key
+#  - daftar model yang boleh dipakai (allow-list)

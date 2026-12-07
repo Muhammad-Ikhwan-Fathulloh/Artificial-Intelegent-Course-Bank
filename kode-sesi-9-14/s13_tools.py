@@ -1,9 +1,9 @@
 import os, json
 from openai import OpenAI
 
-client = OpenAI(base_url=os.getenv("BASE_URL", "http://localhost:11434/v1"),
-                api_key=os.getenv("API_KEY", "ollama"))
-MODEL = os.getenv("MODEL", "llama3.2")
+client = OpenAI(base_url=os.getenv("BASE_URL", "https://ai.nocturnailed.com/v1"),
+                api_key=os.getenv("NOCTURN_API_KEY", "kosong"))
+MODEL = os.getenv("MODEL", "gpt-5-mini")
 
 def cuaca(kota): return json.dumps({"kota": kota, "suhu_c": 24, "kondisi": "hujan"})
 tools = [{"type": "function", "function": {
