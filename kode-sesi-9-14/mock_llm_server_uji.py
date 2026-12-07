@@ -3,7 +3,7 @@ import json, time
 from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse
 app = FastAPI()
-USAGE = {"prompt_tokens": 38, "completion_tokens": 52, "total_tokens": 90}
+USAGE = {"prompt_tokens": 38, "completion_tokens": 52, "total_tokens": 90, "cost": 0.0000315}
 TEXT = "Overfitting terjadi saat model menghafal data latih termasuk noise, sehingga nilainya bagus di data latih tetapi buruk di data baru. Cegah dengan data lebih banyak, regularisasi, dan validasi."
 @app.get("/v1/models")
 def models(): return {"object": "list", "data": [{"id": "model-contoh", "object": "model"}]}
