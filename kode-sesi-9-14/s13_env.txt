@@ -1,0 +1,10 @@
+# .env  (masukkan ke .gitignore!)
+NOCTURN_API_KEY=isi-dari-dashboard-router
+MOON_API_KEY=isi-dari-dashboard-moon
+
+# .gitignore
+.env
+
+# kode Python
+from dotenv import load_dotenv      # pip install python-dotenv
+load_dotenv()
